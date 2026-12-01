@@ -56,7 +56,21 @@ const ProjectContainer = ({ project, index, featured, mirrored, wide }) => {
       </a>
 
       <div className='project__body'>
-        <h3 className='project__name'>{project.name}</h3>
+        <h3 className='project__name'>
+          {primaryHref ? (
+            // stretched link: the whole card opens the live site, else the repo
+            <a
+              href={primaryHref}
+              className='project__card-link'
+              target='_blank'
+              rel='noreferrer'
+            >
+              {project.name}
+            </a>
+          ) : (
+            project.name
+          )}
+        </h3>
         <p className='project__description'>{project.description}</p>
 
         {project.stack && (

@@ -25,6 +25,14 @@ const about = {
 const projects = [
   // the first project renders as the wide featured card
   {
+    name: 'Nora',
+    description:
+      'Rotates household duties with an opportunity-weighted fairness algorithm. 44 server actions with optimistic concurrency, push and email reminders, and 279 tests run in GitHub Actions CI.',
+    stack: ['Next.js', 'TypeScript', 'MongoDB'],
+    image: noraImg,
+    livePreview: 'https://nora.praneethm.dev',
+  },
+  {
     name: 'Vista',
     description:
       'A MERN leave-management portal, built and deployed in one day during a campus build round. Four roles (employee, manager, HOD, admin) with two-level approval for long leave, Zod-validated REST API, role guards, document uploads, an audit log of every action and email notifications.',
@@ -32,14 +40,6 @@ const projects = [
     image: vistaImg,
     sourceCode: 'https://github.com/praneethm05/vista',
     livePreview: 'https://vista.praneethm.dev',
-  },
-  {
-    name: 'Nora',
-    description:
-      'Rotates household duties with an opportunity-weighted fairness algorithm. 44 Zod-validated server actions with optimistic concurrency, push and email reminders, and 279 tests run in GitHub Actions CI.',
-    stack: ['Next.js', 'TypeScript', 'MongoDB', 'Playwright'],
-    image: noraImg,
-    livePreview: 'https://nora.praneethm.dev',
   },
   {
     name: 'SkillMap',
