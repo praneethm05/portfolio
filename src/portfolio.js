@@ -158,6 +158,13 @@ const experience = [
     category: 'Certifications',
     items: [
       {
+        title: 'The Complete Full-Stack Web Development Bootcamp',
+        subtitle: 'Dr. Angela Yu · Udemy',
+        meta: 'Aug 2026',
+        details: [],
+        link: 'https://www.udemy.com/certificate/UC-4901acc2-d78b-45fc-a3c4-b61305649e02/',
+      },
+      {
         title: 'The Complete React Native + Hooks Course',
         subtitle: 'Stephen Grider · Udemy',
         meta: 'Nov 2024',
