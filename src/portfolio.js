@@ -141,20 +141,6 @@ const experience = [
     ],
   },
   {
-    category: 'Research',
-    items: [
-      {
-        title: 'Behavioral Analysis of User Interactions Influenced by Psychological UI/UX Cues in Mobile Applications',
-        subtitle: 'IEEE conference paper · CHRIST (Deemed to be University)',
-        meta: '2026',
-        details: [
-          'Designed and ran a reaction-time study with a custom mobile instrument (Zeta); analysed 606 trials with Fitts-law modelling, effect sizes and OLS.',
-          'Audited and re-analysed the pilot with mixed models and equivalence tests (TOST), then designed a preregistered confirmatory follow-up study.',
-        ],
-      },
-    ],
-  },
-  {
     category: 'Leadership',
     items: [
       {
