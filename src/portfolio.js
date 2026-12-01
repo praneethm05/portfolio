@@ -57,10 +57,16 @@ const projects = [
     sourceCode: 'https://github.com/praneethm05/SpyWho',
   },
   {
+    name: 'Nora',
+    description:
+      'A household chore scheduler that decides who refills the shared water bottles. Opportunity-weighted fairness over the month, geofenced check-ins, partial fills, false-alarm voting, away days and push/email reminders as an installable PWA.',
+    stack: ['Next.js', 'TypeScript', 'MongoDB', 'Clerk', 'Web Push', 'Tailwind CSS'],
+  },
+  {
     name: 'Zeta',
     description:
-      'A mobile cognitive-research app built for a university attention/reaction-time study. Expo-based mini-game captures timed player interactions for downstream analysis.',
-    stack: ['React Native', 'Expo', 'TypeScript'],
+      'Research instrument for my study on how psychological UI/UX cues shape mobile interaction. Started as an Expo tap-reaction game (606 trials, 12 participants); rebuilt as a phone-browser Study 2 instrument with frame-accurate timing, Fitts-law tasks, NASA-TLX, a researcher dashboard and a Python mixed-model analysis pipeline.',
+    stack: ['React Native', 'Expo', 'Next.js', 'TypeScript', 'MongoDB', 'Python'],
     sourceCode: 'https://github.com/praneethm05/zeta',
   },
   {
@@ -91,7 +97,8 @@ const skills = [
   'Supabase',
   'MongoDB',
   'Node.js',
-
+  'Next.js',
+  'Docker',
 ]
 
 const contact = {
@@ -128,6 +135,21 @@ const experience = [
           'Engineered cross-platform React Native applications (Android/iOS) with highly responsive, scalable UIs using TypeScript.',
           'Architected secure authentication flows (JWT) and centralized application state management utilizing Redux.',
           'Integrated complex RESTful APIs and implemented efficient multi-part file upload mechanisms for seamless data sync.',
+          'Built App Store / Play Store subscription billing end to end: purchases bound to user accounts, plan changes that take effect at period end, payment-recovery states and purchase-funnel analytics.',
+        ],
+      },
+    ],
+  },
+  {
+    category: 'Research',
+    items: [
+      {
+        title: 'Behavioral Analysis of User Interactions Influenced by Psychological UI/UX Cues in Mobile Applications',
+        subtitle: 'IEEE conference paper · CHRIST (Deemed to be University)',
+        meta: '2026',
+        details: [
+          'Designed and ran a reaction-time study with a custom mobile instrument (Zeta); analysed 606 trials with Fitts-law modelling, effect sizes and OLS.',
+          'Audited and re-analysed the pilot with mixed models and equivalence tests (TOST), then designed a preregistered confirmatory follow-up study.',
         ],
       },
     ],
@@ -176,6 +198,8 @@ const skillIcons = {
   MongoDB: 'mongodb',
   'Node.js': 'nodedotjs',
   'React Native': 'react',
+  'Next.js': 'nextdotjs',
+  Docker: 'docker',
 }
 
 export { header, about, projects, skills, contact, skillIcons, experience }
