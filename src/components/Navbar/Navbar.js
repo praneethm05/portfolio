@@ -1,105 +1,76 @@
 import { useState, useEffect } from 'react'
 import MenuIcon from '@material-ui/icons/Menu'
 import CloseIcon from '@material-ui/icons/Close'
-import { projects, skills, contact, experience } from '../../portfolio'
+import GitHubIcon from '@material-ui/icons/GitHub'
+import { about } from '../../portfolio'
 import './Navbar.css'
+
+const links = [
+  { id: 'projects', label: 'Projects' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'about', label: 'About' },
+  { id: 'contact', label: 'Contact' },
+]
 
 const Navbar = () => {
   const [showNavList, setShowNavList] = useState(false)
   const [activeSection, setActiveSection] = useState('')
 
   const toggleNavList = () => setShowNavList(!showNavList)
+  const closeNavList = () => setShowNavList(false)
 
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id)
-          }
+          if (entry.isIntersecting) setActiveSection(entry.target.id)
         })
       },
-      { threshold: 0.5 }
+      { rootMargin: '-45% 0px -50% 0px' }
     )
 
-    const sections = document.querySelectorAll('section')
-    sections.forEach((section) => observer.observe(section))
-
-    return () => {
-      sections.forEach((section) => observer.unobserve(section))
-    }
+    const targets = document.querySelectorAll('[data-nav]')
+    targets.forEach((t) => observer.observe(t))
+    return () => observer.disconnect()
   }, [])
 
   return (
-    <nav className='center nav'>
+    <nav className='nav'>
       <ul
         className={showNavList ? 'nav__list nav__list--active' : 'nav__list'}
       >
-        {projects.length ? (
-          <li className='nav__list-item'>
+        {links.map(({ id, label }) => (
+          <li key={id} className='nav__list-item'>
             <a
-              href='#projects'
-              onClick={toggleNavList}
-              className={`link link--nav ${activeSection === 'projects' ? 'link--nav-active' : ''}`}
+              href={`#${id}`}
+              onClick={closeNavList}
+              aria-current={activeSection === id ? 'location' : undefined}
+              className={`link--nav ${
+                activeSection === id ? 'link--nav-active' : ''
+              }`}
             >
-              Projects
+              {label}
             </a>
           </li>
-        ) : null}
-
-        {experience.length ? (
-          <li className='nav__list-item'>
-            <a
-              href='#experience'
-              onClick={toggleNavList}
-              className={`link link--nav ${activeSection === 'experience' ? 'link--nav-active' : ''}`}
-            >
-              Experience
-            </a>
-          </li>
-        ) : null}
-
-        {skills.length ? (
-          <li className='nav__list-item'>
-            <a
-              href='#skills'
-              onClick={toggleNavList}
-              className={`link link--nav ${activeSection === 'skills' ? 'link--nav-active' : ''}`}
-            >
-              Skills
-            </a>
-          </li>
-        ) : null}
-
-        {contact.email ? (
-          <li className='nav__list-item'>
-            <a
-              href='#contact'
-              onClick={toggleNavList}
-              className={`link link--nav ${activeSection === 'contact' ? 'link--nav-active' : ''}`}
-            >
-              Contact
-            </a>
-          </li>
-        ) : null}
+        ))}
       </ul>
 
-      {/* Theme toggle disabled
-      <button
-        type='button'
-        onClick={toggleTheme}
-        className='btn btn--icon nav__theme'
-        aria-label='toggle theme'
+      <a
+        href={about.social.github}
+        className='nav__github'
+        target='_blank'
+        rel='noreferrer'
       >
-        {themeName === 'dark' ? <WbSunnyRoundedIcon /> : <Brightness2Icon />}
-      </button>
-      */}
+        <GitHubIcon fontSize='small' />
+        <span>GitHub</span>
+      </a>
 
       <button
         type='button'
         onClick={toggleNavList}
-        className='btn btn--icon nav__hamburger'
-        aria-label='toggle navigation'
+        className='nav__hamburger'
+        aria-label={showNavList ? 'Close menu' : 'Open menu'}
+        aria-expanded={showNavList}
       >
         {showNavList ? <CloseIcon /> : <MenuIcon />}
       </button>

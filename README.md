@@ -17,19 +17,16 @@ Live: [praneethm.dev](https://praneethm.dev)
 
 | Section | Component | Notes |
 | --- | --- | --- |
-| Hero / About | `About` | Three-column panel: photo, bio + resume link, skill tiles + social links, plus a contact bar |
-| Projects | `Projects`, `ProjectContainer` | Numbered cards with stack chips, source and live-preview links |
-| Experience | `Experience` | Timeline grouped by Education / Work / Leadership / Certifications; entries with bullet points expand on click |
-| Skills | `Skills` | Icon + label grid |
-| Contact | `Contact` | `mailto:` CTA |
-
-Sections hide themselves when their data arrays are empty.
+| Hero | `Hero` | Statement headline, summary, two buttons, portrait, and the tech-stack chip row |
+| Projects | `Projects`, `ProjectContainer` | The first project renders as a full-width featured card; the rest sit in a 3-column grid with preview images |
+| Experience | `Experience` | Timeline grouped by Work / Education; entries with bullet points expand on click |
+| About / Highlights / Contact | `Closing` | Closing three-column row: short bio, achievements and certifications, and the contact block |
 
 ## Behavior worth knowing
 
-- `About`, `Projects`, `Experience`, `Skills`, and `Contact` are lazy-loaded via `React.lazy` + `Suspense`; `Header`, `ScrollToTop`, and `Footer` are eager.
-- The navbar highlights the active link using an `IntersectionObserver` over `<section>` elements (0.5 threshold).
-- **Theme switching is intentionally disabled.** `src/contexts/theme.js` hard-pins `themeName` to `light` and `toggleTheme` is a no-op; the original system-preference logic is kept commented out, as is the toggle button in `Navbar.js`. The `.dark` palette still lives in `src/App.css`, so re-enabling means uncommenting both blocks — no CSS work needed.
+- `Hero` and `Header` load eagerly; `Projects`, `Experience`, and `Closing` are lazy-loaded via `React.lazy` + `Suspense`.
+- The navbar highlights the active link with an `IntersectionObserver` over elements marked `data-nav`.
+- **Theme switching is intentionally disabled.** `src/contexts/theme.js` hard-pins `themeName` to `light` and `toggleTheme` is a no-op. The `.dark` palette still lives in `src/App.css`.
 - `ScrollToTop` appears past 500px of scroll.
 - `vercel.json` rewrites every route to `/index.html` for SPA routing.
 
@@ -48,15 +45,15 @@ Build scripts pass `--openssl-legacy-provider`, which is what keeps this working
 
 Nearly all copy lives in `src/portfolio.js`:
 
-- `header` — site title and homepage link
-- `about` — name, role, description, resume URL, social links
-- `projects` — name, description, `stack[]`, `sourceCode`, optional `livePreview`
-- `experience` — array of `{ category, items[] }`; each item takes `title`, `subtitle`, `meta`, `details[]`, optional `link` (renders a "verify ↗" link)
-- `skills` — flat list; the first 8 also render as tiles in the hero
-- `skillIcons` — maps a skill name to its Simple Icons slug. **A skill with no entry here renders as text only**, so add the slug when adding a skill.
-- `contact` — email
+- `header`: the site mark and homepage link
+- `about`: name, `headline` (two lines), `summary`, `bio` (closing row), social links
+- `projects`: name, description, `stack[]`, `image`, optional `sourceCode` and `livePreview`. The first entry is the featured card.
+- `skills` and `skillIcons`: the hero chip row. `skillIcons` maps a skill to its [Simple Icons](https://simpleicons.org) slug; a skill with no entry renders without a logo.
+- `experience`: array of `{ category, items[] }`; each item takes `title`, `subtitle`, `meta`, and `details[]`.
+- `highlights`: achievements and certifications for the closing row; optional `link` (certificate verification).
+- `contact`: email
 
-Profile photo: `src/assets/image.jpg`. Page title and meta description: `public/index.html`.
+Project preview images live in `src/assets/projects/` (1600x1000 WebP). Profile photo: `src/assets/image.jpg`. Page title and meta description: `public/index.html`.
 
 ## Deployment
 

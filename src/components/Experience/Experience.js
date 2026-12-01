@@ -11,11 +11,11 @@ const ExperienceNode = ({ item }) => {
       <div className='tl-node__dot' />
       <div className='tl-node__connector' />
 
-      <div className='tl-card'>
+      <div className={`tl-card ${hasDetails ? '' : 'tl-card--compact'}`}>
         <button
           type='button'
           className={`tl-card__header ${hasDetails ? 'is-clickable' : ''}`}
-          onClick={() => hasDetails && setOpen(o => !o)}
+          onClick={() => hasDetails && setOpen((o) => !o)}
           aria-expanded={open}
         >
           <div className='tl-card__info'>
@@ -30,15 +30,32 @@ const ExperienceNode = ({ item }) => {
                 target='_blank'
                 rel='noreferrer'
                 className='tl-card__link'
-                onClick={e => e.stopPropagation()}
+                onClick={(e) => e.stopPropagation()}
               >
-                verify ↗
+                verify
+                <span className='visually-hidden'>
+                  {' '}
+                  {item.title} certificate
+                </span>
               </a>
             )}
             {hasDetails && (
-              <span className={`tl-card__chevron ${open ? 'is-open' : ''}`}>
-                ↓
-              </span>
+              <svg
+                className={`tl-card__chevron ${open ? 'is-open' : ''}`}
+                width='12'
+                height='12'
+                viewBox='0 0 12 12'
+                aria-hidden='true'
+              >
+                <path
+                  d='M3 4.5l3 3 3-3'
+                  fill='none'
+                  stroke='currentColor'
+                  strokeWidth='1.5'
+                  strokeLinecap='round'
+                  strokeLinejoin='round'
+                />
+              </svg>
             )}
           </div>
         </button>
@@ -58,11 +75,18 @@ const ExperienceNode = ({ item }) => {
 }
 
 const Experience = () => (
-  <section className='section experience' id='experience'>
-    <span className='section__title'>Experience</span>
+  <section
+    className='section experience'
+    id='experience'
+    data-nav
+    aria-labelledby='experience-title'
+  >
+    <h2 id='experience-title' className='section__title'>
+      Experience
+    </h2>
     <div className='timeline'>
       <div className='tl-trunk' />
-      {experience.map(group => (
+      {experience.map((group) => (
         <div key={group.category} className='tl-group'>
           <div className='tl-category'>
             <div className='tl-category__dot' />

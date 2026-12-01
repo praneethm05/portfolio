@@ -1,26 +1,24 @@
 .footer {
-  background: #1A1A1E;
+  margin-top: clamp(4rem, 8vw, 6rem);
+  border-top: 1px solid var(--clr-border);
 }
 
 .footer__inner {
-  max-width: 100%;
-  width: 100%;
-  padding: 1.5em 8% 2.5em;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.footer__text {
+  max-width: var(--page-max);
+  width: var(--page-width);
+  margin: 0 auto;
+  padding: 1.5rem 0 2rem;
+  display: flex;
+  justify-content: space-between;
   font-size: 0.8rem;
-  color: rgba(255, 255, 255, 0.3);
-  letter-spacing: 0.2px;
+  color: var(--clr-fg);
 }
 
-.footer__heart {
-  color: rgba(255, 255, 255, 0.5);
+.footer__inner a {
+  color: var(--clr-fg);
+  text-decoration: none;
 }
 
-@media (max-width: 600px) {
-  .footer__inner {
-    padding: 1.5em 6% 2em;
-  }
+.footer__inner a:hover {
+  color: var(--clr-fg-alt);
 }
